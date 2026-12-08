@@ -1,0 +1,8 @@
+---
+import '../styles/global.css';
+import { site } from '../config';
+const {title=site.name,description='A different reading experience. The same masterpiece.'}=Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="wrap flex flex-wrap items-center justify-between gap-4 py-6"><a href="/" class="flex items-center gap-2 font-semibold text-xl no-underline" style="color:var(--ink)"><img src="/favicon.svg" width="32" height="32" alt=""/>pacewisebooks</a><nav aria-label="Main navigation" class="flex flex-wrap gap-5 text-sm"><a href="/#difference">Experience</a><a href="/#approach">Approach</a><a href="/#contact">Contact</a></nav></header><main id="main"><slot/></main><footer class="wrap py-8 border-t" style="border-color:var(--line)"><div class="flex flex-wrap justify-between gap-4 text-sm muted"><span>A project by <a href="https://pulsingminds.com">PulsingMinds</a>.</span><span><a href="/privacy">Privacy</a> · <a href="/#contact">Contact</a> · © 2026</span></div></footer></body></html>
