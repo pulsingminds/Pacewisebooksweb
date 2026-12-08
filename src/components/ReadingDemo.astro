@@ -1,0 +1,20 @@
+---
+const units = [
+'To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name.',
+'In his eyes she eclipses and predominates the whole of her sex.',
+'It was not that he felt any emotion akin to love for Irene Adler.',
+'All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind.'
+];
+---
+<div id="reading-demo">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5"><p class="muted text-sm">A Scandal in Bohemia · Arthur Conan Doyle · opening excerpt</p><label class="flex items-center gap-2 text-sm">Text size <input id="reading-size" type="range" min="16" max="24" value="18" aria-label="Reading text size"/></label></div>
+<div class="grid md:grid-cols-2 gap-5">
+<article class="panel"><p class="eyebrow mb-5">Conventional layout</p><p class="reading">{units.join(' ')}</p></article>
+<article class="panel"><p class="eyebrow mb-5">Pacewise prototype</p><div class="reading space-y-5">{units.map((unit,i)=><p style={i===2?'border-left:3px solid var(--accent);padding-left:1rem':undefined}>{unit}</p>)}</div></article>
+</div><p class="muted text-sm mt-4">Identical words, in the same order. Only presentation changes. This manually prepared excerpt illustrates a design hypothesis, not a validated reading improvement. <a href="https://www.gutenberg.org/ebooks/1661">Source edition</a>.</p></div>
+<script>
+const range=document.querySelector<HTMLInputElement>('#reading-size');
+const demo=document.querySelector<HTMLElement>('#reading-demo');
+function resize(){if(range&&demo)demo.style.setProperty('--reading-size',range.value+'px');}
+range?.addEventListener('input',resize);resize();
+</script>
